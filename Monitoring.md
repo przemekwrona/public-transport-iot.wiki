@@ -19,6 +19,51 @@ tar -xvf node_exporter-0.18.1.linux-amd64.tar.gz
 sudo mv node_exporter-0.18.1.linux-amd64/node_exporter /usr/local/bin/
 ```
 
+## Create a Custom Node Exporter Service
+1. Create a node_exporter user to run the node exporter service.
+```bash
+sudo useradd -rs /bin/false node_exporter
+```
+
+2. Create a node_exporter service file under systemd.
+```bash
+sudo vi /etc/systemd/system/node_exporter.service
+```
+
+3. Add the following service file content to the service file and save it.
+```bash
+[Unit]
+Description=Node Exporter
+After=network.target
+
+[Service]
+User=node_exporter
+Group=node_exporter
+Type=simple
+ExecStart=/usr/local/bin/node_exporter
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Step 4: Reload the system daemon and star the node exporter service.
+```bash
+```
+sudo systemctl daemon-reload
+sudo systemctl start node_exporter
+Step 5: check the node exporter status to make sure it is running in the active state.
+
+sudo systemctl status node_exporter
+Step 6: Enable the node exporter service to the system startup.
+```bash
+```
+sudo systemctl enable node_exporter
+Now, node exporter would be exporting metrics on port 9100. 
+
+You can see all the server metrics by visiting your server URL on /metrics as shown below.
+
+http://<server-IP>:9100/metrics
+
 # Install Kafka Exporter
 
 # Install HAdoop Exporter
