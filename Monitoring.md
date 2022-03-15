@@ -46,23 +46,28 @@ ExecStart=/usr/local/bin/node_exporter
 WantedBy=multi-user.target
 ```
 
-Step 4: Reload the system daemon and star the node exporter service.
+4. Reload the system daemon and star the node exporter service.
 ```bash
-```
 sudo systemctl daemon-reload
 sudo systemctl start node_exporter
-Step 5: check the node exporter status to make sure it is running in the active state.
-
+```
+5. check the node exporter status to make sure it is running in the active state.
+```bash
 sudo systemctl status node_exporter
+```
+
 Step 6: Enable the node exporter service to the system startup.
 ```bash
-```
 sudo systemctl enable node_exporter
+```
+
 Now, node exporter would be exporting metrics on port 9100. 
 
 You can see all the server metrics by visiting your server URL on /metrics as shown below.
 
+```bash
 http://<server-IP>:9100/metrics
+```
 
 # Install Kafka Exporter
 
